@@ -1,0 +1,504 @@
+---
+import { Image } from 'astro:assets';
+import { profile } from '../data/profile';
+---
+
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="hero__aura" aria-hidden="true"></div>
+  <div
+    class="hero__portrait"
+    data-motion-scroll="hero-portrait"
+    data-motion-opacity="1"
+    aria-hidden="true"
+  >
+    <div
+      class="hero__portrait-idle"
+      data-motion-idle="hero-portrait"
+      data-motion-enter="hero-portrait"
+    >
+      <div class="hero__portrait-pointer" data-motion-pointer="hero-portrait">
+        <Image
+          class="hero__portrait-image"
+          src={profile.heroImage}
+          alt="Illustration of Sania Anjum in a scientific workspace"
+          width={profile.heroImage.width}
+          height={profile.heroImage.height}
+          widths={[480, 960, 1303]}
+          sizes="(max-width: 767px) 213px, (max-width: 1423px) 52vw, 740px"
+          format="webp"
+          quality={82}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__content">
+    <ul class="hero__availability" aria-label="Role availability">
+      <li class="hero__availability-item">
+        <span class="hero__availability-dot" aria-hidden="true"></span>
+        <span class="hero__availability-desktop">{profile.hero.availabilityDesktop}</span>
+        <span class="hero__availability-mobile">{profile.hero.availabilityMobile}</span>
+      </li>
+      <li class="hero__availability-item">
+        <span class="hero__availability-dot" aria-hidden="true"></span>
+        <span>{profile.hero.availabilityHybrid}</span>
+      </li>
+    </ul>
+
+    <h1 class="hero__title" id="hero-title">
+      {
+        profile.hero.headline.map((line, index) => (
+          <span class="hero__line">
+            <span class:list={['hero__line-inner', { 'hero__line-inner--accent': index === 2 }]}>
+              {line}
+            </span>
+          </span>
+        ))
+      }
+    </h1>
+
+    <p class="hero__bio">
+      <span class="hero__bio-desktop">{profile.hero.bioDesktop}</span>
+      <span class="hero__bio-mobile">{profile.hero.bioMobile}</span>
+    </p>
+
+    <div class="hero__actions">
+      <a class="hero__button hero__button--primary" href="#research">
+        {profile.hero.primaryAction}<span aria-hidden="true">↗</span>
+      </a>
+      <a class="hero__button hero__button--secondary" href="#contact">
+        {profile.hero.secondaryAction}
+      </a>
+    </div>
+
+    <ul class="hero__focus" aria-label="Professional focus areas">
+      {
+        profile.hero.focusAreas.map((area) => (
+          <li class:list={['hero__focus-chip', `hero__focus-chip--${area.tone}`]}>
+            <span class="hero__focus-dot" aria-hidden="true"></span>
+            <span>{area.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 559px;
+    overflow: hidden;
+    background: var(--color-canvas);
+  }
+
+  .hero__aura {
+    position: absolute;
+    z-index: -1;
+    top: 7%;
+    right: -5%;
+    width: 58%;
+    height: 82%;
+    background:
+      radial-gradient(ellipse at 34% 37%, rgb(15 118 110 / 11%), transparent 58%),
+      radial-gradient(ellipse at 72% 54%, rgb(46 71 194 / 9%), transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero__portrait {
+    position: absolute;
+    z-index: 0;
+    top: 194px;
+    left: 49%;
+    width: 213px;
+    height: 283px;
+    pointer-events: none;
+  }
+
+  .hero__portrait-image {
+    position: absolute;
+    top: 9px;
+    left: 0;
+    display: block;
+    width: 213px;
+    height: 197px;
+    object-fit: cover;
+    opacity: 1;
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, #000 14%, #000 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, #000 14%, #000 88%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  .hero__portrait-idle,
+  .hero__portrait-pointer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__portrait::after {
+    position: absolute;
+    top: 9px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background:
+      linear-gradient(90deg, var(--color-canvas) 0%, transparent 28%),
+      linear-gradient(270deg, var(--color-canvas) 0%, transparent 15%),
+      linear-gradient(180deg, var(--color-canvas) 0%, transparent 17%),
+      linear-gradient(0deg, var(--color-canvas) 0%, transparent 34%);
+    content: '';
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 32px);
+    max-width: 361px;
+    margin: 0 auto;
+    padding-top: 86px;
+  }
+
+  .hero__availability {
+    display: grid;
+    width: max-content;
+    max-width: 100%;
+    gap: 3px;
+    margin: 0;
+    padding: 6px 12px;
+    border: 1px solid var(--color-hairline);
+    border-radius: 16px;
+    background: rgb(255 255 255 / 94%);
+    color: #475569;
+    font-size: 14px;
+    line-height: 19px;
+    list-style: none;
+  }
+
+  .hero__availability-item {
+    display: flex;
+    min-height: 19px;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+  }
+
+  .hero__availability-dot {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 50%;
+    background: var(--color-chemistry);
+  }
+
+  .hero__availability-desktop {
+    display: none;
+  }
+
+  .hero__title {
+    margin: 12px 0 0;
+    color: var(--color-ink-primary);
+    font-family: var(--font-display);
+    font-size: clamp(32px, 9.67vw, 38px);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.3;
+  }
+
+  .hero__line {
+    display: block;
+    overflow: hidden;
+  }
+
+  .hero__line-inner {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .hero__line-inner--accent {
+    color: var(--color-chemistry);
+    font-family: var(--font-editorial);
+    font-size: 1.09em;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.19;
+  }
+
+  .hero__bio {
+    width: 206px;
+    margin: 7px 0 0;
+    color: var(--color-ink-secondary);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 25px;
+  }
+
+  .hero__bio-desktop {
+    display: none;
+  }
+
+  .hero__actions {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    margin-top: 25px;
+  }
+
+  .hero__button {
+    display: inline-flex;
+    min-width: 0;
+    min-height: 48px;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .hero__button:hover {
+    transform: translateY(-1px);
+  }
+
+  .hero__button--primary {
+    flex: 1.08 1 0;
+    background: var(--color-obsidian);
+    color: var(--color-surface);
+  }
+
+  .hero__button--primary:hover {
+    background: #202a36;
+  }
+
+  .hero__button--secondary {
+    border-color: var(--color-hairline);
+    background: var(--color-surface);
+    color: var(--color-ink-primary);
+  }
+
+  .hero__button--secondary:hover {
+    border-color: #b7c3d1;
+    background: #fbfcfd;
+  }
+
+  .hero__focus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px 0;
+    margin: 23px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero__focus-chip {
+    display: inline-flex;
+    min-height: 27px;
+    align-items: center;
+    gap: 7px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: var(--color-chemistry-tint);
+    color: var(--color-chemistry);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 16px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .hero__focus-chip--ai {
+    background: var(--color-ai-tint);
+    color: var(--color-ai);
+  }
+
+  .hero__focus-dot {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      height: max(862px, 100svh);
+    }
+
+    .hero__aura {
+      top: 7%;
+      right: 0;
+      width: 53%;
+      height: 80%;
+    }
+
+    .hero__portrait {
+      top: 92px;
+      right: 0;
+      left: auto;
+      width: min(740px, 52vw);
+      height: calc(100% - 100px);
+    }
+
+    .hero__portrait-image {
+      top: 82px;
+      right: 0;
+      left: auto;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1303 / 1207;
+      object-fit: cover;
+      opacity: 0.55;
+    }
+
+    .hero__portrait::after {
+      top: 81px;
+      background:
+        linear-gradient(90deg, var(--color-canvas) 0%, transparent 25%),
+        linear-gradient(270deg, var(--color-canvas) 0%, transparent 20%),
+        linear-gradient(180deg, var(--color-canvas) 0%, transparent 16%),
+        linear-gradient(0deg, var(--color-canvas) 0%, transparent 32%);
+    }
+
+    .hero__content {
+      position: absolute;
+      top: 194px;
+      left: 7.5%;
+      width: min(590px, 43vw);
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .hero__availability {
+      min-width: 256px;
+      gap: 2px;
+      padding: 8px 15px;
+      border-radius: 16px;
+    }
+
+    .hero__availability-item {
+      min-height: 21px;
+      line-height: 21px;
+    }
+
+    .hero__availability-dot {
+      width: 8px;
+      height: 8px;
+      flex-basis: 8px;
+      margin-right: 10px;
+    }
+
+    .hero__availability-desktop {
+      display: inline;
+    }
+
+    .hero__availability-mobile {
+      display: none;
+    }
+
+    .hero__title {
+      margin-top: 13px;
+      font-size: clamp(48px, 4.72vw, 68px);
+      letter-spacing: -0.04em;
+      line-height: 1.147;
+    }
+
+    .hero__line-inner--accent {
+      font-size: 1em;
+      line-height: 1.147;
+    }
+
+    .hero__bio {
+      width: min(450px, 100%);
+      margin-top: 7px;
+    }
+
+    .hero__bio-desktop {
+      display: inline;
+    }
+
+    .hero__bio-mobile {
+      display: none;
+    }
+
+    .hero__actions {
+      gap: 14px;
+      width: 346px;
+      margin-top: 39px;
+    }
+
+    .hero__button {
+      min-height: 50px;
+      flex: 0 0 auto;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .hero__button--primary {
+      width: 180px;
+    }
+
+    .hero__button--secondary {
+      width: 152px;
+    }
+
+    .hero__focus {
+      flex-wrap: nowrap;
+      gap: 3px;
+      width: max-content;
+      margin-top: 48px;
+    }
+
+    .hero__focus-chip {
+      min-height: 30px;
+      gap: 8px;
+      padding: 0 12.5px;
+      font-size: 11px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .hero__title {
+      font-size: 32px;
+    }
+
+    .hero__focus-chip {
+      gap: 5px;
+      padding: 0 7px;
+      font-size: 10px;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__button {
+      transition: none;
+    }
+
+    .hero__button:hover {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,983 @@
+---
+import { Image } from 'astro:assets';
+import { profile } from '../data/profile';
+---
+
+<section class="research" id="research" aria-labelledby="research-title">
+  <div class="research__divider" aria-hidden="true"></div>
+  <div class="research__inner">
+    <header class="research__header">
+      <div>
+        <p class="research__eyebrow">{profile.research.sectionLabel}</p>
+        <h2 class="research__title" id="research-title">
+          {profile.research.titleLead}
+          <em>{profile.research.titleAccent}</em>
+          {profile.research.titleEnd}
+        </h2>
+      </div>
+      <p class="research__intro">{profile.research.intro}</p>
+    </header>
+
+    <div class="research__studies">
+      {
+        profile.research.studies.map((study) => (
+          <article
+            class:list={['research__study', `research__study--${study.theme}`]}
+            aria-labelledby={`${study.id}-title`}
+            data-research-study={study.id}
+          >
+            <figure class:list={['research__visual', `research__visual--${study.theme}`]}>
+              <figcaption class="research__figure-label">{study.figureLabel}</figcaption>
+              {study.theme === 'chemistry' && (
+                <span
+                  class="research__coordinate-line research__coordinate-line--horizontal"
+                  aria-hidden="true"
+                />
+              )}
+              {study.theme === 'chemistry' && (
+                <span
+                  class="research__coordinate-line research__coordinate-line--vertical"
+                  aria-hidden="true"
+                />
+              )}
+              <div class="research__image-stage">
+                {
+                  study.theme === 'chemistry' ? (
+                    <div
+                      class="research__complex-parallax"
+                      data-motion-scroll="octahedral"
+                      data-motion-opacity="1"
+                    >
+                      <div class="research__complex-float" data-motion-idle="octahedral">
+                        <div
+                          class="research__complex-rotation"
+                          data-motion-pointer="octahedral"
+                          data-motion-enter="octahedral"
+                        >
+                          <Image
+                            src={study.image}
+                            alt={study.imageAlt}
+                            width={1200}
+                            height={1097}
+                            widths={[480, 800, 1200]}
+                            sizes="(max-width: 767px) calc(100vw - 48px), 40vw"
+                            format="webp"
+                            quality={82}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div
+                      class="research__genomic-image"
+                      data-motion-scroll="genomic"
+                      data-motion-opacity="1"
+                    >
+                      <div class="research__genomic-idle" data-motion-idle="genomic">
+                        <div class="research__genomic-enter" data-motion-enter="genomic">
+                          <Image
+                            src={study.image}
+                            alt={study.imageAlt}
+                            width={960}
+                            height={540}
+                            widths={[480, 960]}
+                            sizes="(max-width: 767px) 100vw, 42vw"
+                            format="webp"
+                            quality={82}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )
+                }
+              </div>
+              <p class="research__figure-caption">{study.figureCaption}</p>
+            </figure>
+
+            <div class="research__content">
+              <div class="research__top">
+                <div class="research__tags">
+                  <span class="research__study-label">{study.studyLabel}</span>
+                  {study.desktopTags.map((tag) => (
+                    <span class="research__tag research__tag--desktop">{tag}</span>
+                  ))}
+                  <span class="research__tag research__tag--mobile">{study.mobileTag}</span>
+                </div>
+
+                <h3 class="research__study-title" id={`${study.id}-title`}>
+                  <span class="research__study-title-desktop">{study.desktopTitle}</span>
+                  <span class="research__study-title-mobile">
+                    {study.mobileTitleLines.map((line) => <span>{line}</span>)}
+                  </span>
+                </h3>
+              </div>
+
+              <p class="research__summary research__summary--desktop">{study.desktopSummary}</p>
+              <p class="research__summary research__summary--mobile">{study.mobileSummary}</p>
+
+              <div class="research__rule" aria-hidden="true"></div>
+
+              <dl class="research__metadata research__metadata--desktop">
+                {
+                  study.desktopMetadata.map((item) => (
+                    <div class="research__metric">
+                      <dt>{item.label}</dt>
+                      <dd class:list={['research__metric-value', `is-${item.valueTone ?? 'default'}`]}>
+                        {item.value}
+                      </dd>
+                      <dd class="research__metric-detail">{item.detail}</dd>
+                    </div>
+                  ))
+                }
+              </dl>
+
+              <dl class="research__metadata research__metadata--mobile">
+                {
+                  study.mobileMetadata.map((item) => (
+                    <div class="research__metric">
+                      <dt>{item.label}</dt>
+                      <dd class:list={['research__metric-value', `is-${item.valueTone ?? 'default'}`]}>
+                        {item.value}
+                      </dd>
+                      <dd class="research__metric-detail">{item.detail}</dd>
+                    </div>
+                  ))
+                }
+              </dl>
+
+              <p class="research__process">{study.process}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .research {
+    position: relative;
+    isolation: isolate;
+    padding: 0 0 32px;
+    background: var(--color-canvas);
+    scroll-margin-top: 100px;
+  }
+
+  .research__divider {
+    width: min(1224px, calc(100% - 32px));
+    height: 1px;
+    margin: 0 auto;
+    background: var(--color-hairline);
+    transform-origin: left center;
+  }
+
+  .research__inner {
+    position: relative;
+    z-index: 1;
+    width: min(1224px, calc(100% - 32px));
+    margin: 30px auto 0;
+  }
+
+  .research__header {
+    margin-bottom: 29px;
+  }
+
+  .research__eyebrow {
+    margin: 0;
+    color: var(--color-chemistry);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 18px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .research__title {
+    margin: 8px 0 0;
+    color: var(--color-ink-primary);
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 35px;
+  }
+
+  .research__title em {
+    color: var(--color-chemistry);
+    font-family: var(--font-editorial);
+    font-size: 1.12em;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .research__intro {
+    display: none;
+  }
+
+  .research__studies {
+    display: grid;
+    gap: 24px;
+  }
+
+  .research__study {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-hairline);
+    border-radius: 17px;
+    background: var(--color-surface);
+  }
+
+  .research__study--chemistry {
+    min-height: 0;
+  }
+
+  .research__study--genomic {
+    min-height: 0;
+    border-color: #1e293b;
+    background: var(--color-obsidian);
+  }
+
+  .research__study--genomic::before {
+    position: absolute;
+    z-index: 0;
+    top: -90px;
+    right: -52px;
+    width: 240px;
+    height: 260px;
+    border-radius: 50%;
+    background:
+      radial-gradient(ellipse at 38% 42%, rgb(15 118 110 / 16%), transparent 58%),
+      radial-gradient(ellipse at 72% 54%, rgb(46 71 194 / 19%), transparent 62%);
+    content: '';
+    pointer-events: none;
+  }
+
+  .research__content {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    padding: 14px 15px 16px;
+  }
+
+  .research__top {
+    position: relative;
+    min-height: 0;
+  }
+
+  .research__tags {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    min-height: 26px;
+  }
+
+  .research__study-label,
+  .research__tag {
+    display: inline-flex;
+    min-height: 26px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 16px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .research__study-label {
+    display: none;
+  }
+
+  .research__tag--desktop {
+    display: none;
+  }
+
+  .research__tag--mobile {
+    padding: 0 15px;
+    background: var(--color-chemistry-tint);
+    color: var(--color-chemistry);
+  }
+
+  .research__study--genomic .research__tag--mobile {
+    background: #182b47;
+    color: #93c5fd;
+  }
+
+  .research__study-title {
+    position: relative;
+    z-index: 1;
+    margin: 8px 0 0;
+    color: var(--color-ink-primary);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 22px;
+  }
+
+  .research__study--genomic .research__study-title {
+    color: #f8fafc;
+  }
+
+  .research__study-title-desktop {
+    display: none;
+  }
+
+  .research__study-title-mobile {
+    display: grid;
+    max-width: 210px;
+    gap: 8px;
+  }
+
+  .research__summary {
+    position: relative;
+    z-index: 1;
+    margin: 10px 0 0;
+    color: var(--color-ink-secondary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+  }
+
+  .research__summary--desktop {
+    display: none;
+  }
+
+  .research__study--genomic .research__summary {
+    color: #94a3b8;
+  }
+
+  .research__rule {
+    height: 1px;
+    margin-top: 14px;
+    background: var(--color-hairline);
+  }
+
+  .research__study--genomic .research__rule {
+    background: #1e293b;
+  }
+
+  .research__metadata {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 11px 0 0;
+    padding: 0;
+  }
+
+  .research__metadata--desktop {
+    display: none;
+  }
+
+  .research__metric {
+    min-width: 0;
+  }
+
+  .research__metric + .research__metric {
+    padding-left: 13px;
+    border-left: 1px solid var(--color-hairline);
+  }
+
+  .research__study--genomic .research__metric + .research__metric {
+    border-color: #243247;
+  }
+
+  .research__metric dt {
+    margin: 0 0 5px;
+    color: #64748b;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 14px;
+    text-transform: uppercase;
+  }
+
+  .research__metric dd {
+    margin: 0;
+  }
+
+  .research__metric-value {
+    overflow-wrap: anywhere;
+    color: var(--color-ink-primary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 17px;
+  }
+
+  .research__metric-value.is-chemistry {
+    color: var(--color-chemistry);
+  }
+
+  .research__study--genomic .research__metric-value {
+    color: #f8fafc;
+  }
+
+  .research__study--genomic .research__metric-value.is-chemistry {
+    color: #5eead4;
+  }
+
+  .research__study--genomic .research__metric-value.is-ai {
+    color: #93c5fd;
+  }
+
+  .research__metric-detail {
+    margin-top: 4px !important;
+    color: #64748b;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 17px;
+  }
+
+  .research__study--genomic .research__metric-detail {
+    color: #94a3b8;
+  }
+
+  .research__process {
+    position: relative;
+    z-index: 1;
+    display: none;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    margin: 24px 0 0;
+    padding: 6px 10px;
+    border-radius: 9px;
+    background: #f6f8fb;
+    color: var(--color-chemistry);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 16px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .research__study--genomic .research__process {
+    background: #131b26;
+    color: #93c5fd;
+  }
+
+  .research__visual {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 180px;
+    flex: 0 0 auto;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: #f6f8fb;
+    pointer-events: none;
+  }
+
+  .research__visual--genomic {
+    height: 185px;
+    background: #0d1219;
+  }
+
+  .research__figure-caption {
+    display: none;
+  }
+
+  .research__figure-label {
+    position: absolute;
+    z-index: 2;
+    top: 10px;
+    left: 12px;
+    display: block;
+    margin: 0;
+    padding: 3px 6px;
+    border: 1px solid rgb(220 227 236 / 80%);
+    border-radius: 4px;
+    background: rgb(246 248 251 / 88%);
+    color: #52606d;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 13px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .research__visual--genomic .research__figure-label {
+    border-color: #243247;
+    background: rgb(13 18 25 / 82%);
+    color: #cbd5e1;
+  }
+
+  .research__coordinate-line {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    pointer-events: none;
+  }
+
+  .research__coordinate-line--horizontal {
+    top: 50%;
+    right: 0;
+    left: 0;
+    border-top: 1px dashed rgb(82 96 109 / 20%);
+  }
+
+  .research__coordinate-line--vertical {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    border-left: 1px dashed rgb(82 96 109 / 20%);
+  }
+
+  .research__image-stage {
+    position: absolute;
+    inset: 0;
+  }
+
+  .research__complex-parallax {
+    position: absolute;
+    inset: 24px 12px 12px;
+    transform-style: preserve-3d;
+  }
+
+  .research__complex-float,
+  .research__complex-rotation {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .research__complex-rotation img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+    transform: scale(1.15);
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%),
+      linear-gradient(0deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%),
+      linear-gradient(0deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  .research__visual--chemistry {
+    perspective: 900px;
+  }
+
+  .research__visual--genomic::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background:
+      linear-gradient(90deg, #0d1219 0%, rgb(13 18 25 / 24%) 15%, transparent 38%, transparent 62%, rgb(13 18 25 / 24%) 85%, #0d1219 100%),
+      linear-gradient(0deg, #0d1219 0%, rgb(13 18 25 / 62%) 24%, transparent 78%);
+    content: '';
+    pointer-events: none;
+  }
+
+  .research__genomic-image {
+    position: absolute;
+    inset: 0;
+  }
+
+  .research__genomic-idle,
+  .research__genomic-enter {
+    position: absolute;
+    inset: 0;
+  }
+
+  .research__visual--chemistry::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-image: radial-gradient(#dce3ec 0.65px, transparent 0.8px);
+    background-position: 0 0;
+    background-size: 12px 12px;
+    content: '';
+    opacity: 0.32;
+    pointer-events: none;
+  }
+
+  .research__genomic-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    mix-blend-mode: screen;
+  }
+
+  @media (min-width: 640px) and (max-width: 767px) {
+    .research__visual {
+      height: 210px;
+    }
+
+    .research__visual--genomic {
+      height: 220px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .research {
+      padding: 0 0 48px;
+    }
+
+    .research__divider {
+      width: min(1224px, calc(100% - 48px));
+    }
+
+    .research__inner {
+      width: min(1224px, calc(100% - 48px));
+      margin-top: 64px;
+    }
+
+    .research__header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 366px;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 32px;
+    }
+
+    .research__title {
+      margin-top: 22px;
+      font-size: 36px;
+      letter-spacing: -0.01em;
+      line-height: 42px;
+    }
+
+    .research__title em {
+      font-size: 1.08em;
+    }
+
+    .research__intro {
+      display: block;
+      max-width: 366px;
+      margin: 0 0 8px;
+      color: var(--color-ink-secondary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 25px;
+    }
+
+    .research__studies {
+      gap: 32px;
+    }
+
+    .research__study {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(290px, 0.8fr);
+      column-gap: 24px;
+      overflow: hidden;
+      padding: 24px 20px 30px 35px;
+      border-radius: 17px;
+    }
+
+    .research__study--chemistry {
+      height: 354px;
+      min-height: 0;
+      padding: 24px 20px 30px 35px;
+    }
+
+    .research__study--genomic {
+      height: 425px;
+      min-height: 0;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr);
+      column-gap: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .research__study--genomic::before {
+      top: -30px;
+      right: 100px;
+      width: 320px;
+      height: 325px;
+      background:
+        radial-gradient(ellipse at 38% 42%, rgb(15 118 110 / 12%), transparent 58%),
+        radial-gradient(ellipse at 72% 54%, rgb(46 71 194 / 15%), transparent 62%);
+    }
+
+    .research__content {
+      grid-column: 1;
+      grid-row: 1;
+      min-width: 0;
+      padding: 0 12px 0 0;
+    }
+
+    .research__study--genomic .research__content {
+      padding: 42px 25px 28px 35px;
+    }
+
+    .research__study--chemistry .research__top {
+      min-height: 0;
+    }
+
+    .research__study--genomic .research__top {
+      min-height: 0;
+    }
+
+    .research__tags {
+      min-height: 26px;
+      gap: 0;
+    }
+
+    .research__study-label {
+      display: inline-flex;
+      min-height: 16px;
+      justify-content: flex-start;
+      margin-right: 15px;
+      color: var(--color-chemistry);
+    }
+
+    .research__study--genomic .research__study-label {
+      color: #2dd4bf;
+    }
+
+    .research__tag--desktop {
+      display: inline-flex;
+      padding: 0 15px;
+      background: var(--color-chemistry-tint);
+      color: var(--color-chemistry);
+    }
+
+    .research__tag--desktop + .research__tag--desktop {
+      margin-left: -2px;
+    }
+
+    .research__study--chemistry .research__tag--desktop:last-of-type {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .research__study--genomic .research__tag--desktop:first-of-type {
+      background: #182b47;
+      color: #93c5fd;
+    }
+
+    .research__study--genomic .research__tag--desktop:last-of-type {
+      background: #123b3b;
+      color: #5eead4;
+    }
+
+    .research__tag--mobile {
+      display: none;
+    }
+
+    .research__study-title {
+      margin-top: 29px;
+      font-size: clamp(20px, 1.67vw, 24px);
+      letter-spacing: -0.02em;
+      line-height: 30px;
+    }
+
+    .research__study-title-desktop {
+      display: inline;
+    }
+
+    .research__study-title-mobile {
+      display: none;
+    }
+
+    .research__summary {
+      margin-top: 13px;
+      font-size: 16px;
+      line-height: 25px;
+    }
+
+    .research__summary--desktop {
+      display: block;
+      max-width: 590px;
+    }
+
+    .research__summary--mobile {
+      display: none;
+    }
+
+    .research__rule {
+      margin-top: 26px;
+    }
+
+    .research__metadata {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 15px;
+    }
+
+    .research__metadata--desktop {
+      display: grid;
+    }
+
+    .research__metadata--mobile {
+      display: none;
+    }
+
+    .research__metric {
+      padding-right: 18px;
+    }
+
+    .research__metric + .research__metric {
+      padding-right: 18px;
+      padding-left: 19px;
+    }
+
+    .research__metric dt {
+      margin-bottom: 7px;
+    }
+
+    .research__metric-value {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      line-height: 17px;
+    }
+
+    .research__metric-detail {
+      margin-top: 6px !important;
+      font-size: 14px;
+      line-height: 21px;
+    }
+
+    .research__process {
+      display: none;
+    }
+
+    .research__visual {
+      grid-column: 2;
+      grid-row: 1;
+      width: 100%;
+      height: 291px;
+      align-self: start;
+      margin-top: -5px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #f6f8fb;
+    }
+
+    .research__visual--genomic {
+      height: 100%;
+      min-height: 0;
+      align-self: stretch;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      background: #0d1219;
+    }
+
+    .research__visual--chemistry::after {
+      position: absolute;
+      z-index: 0;
+      top: 50%;
+      right: 0;
+      left: 0;
+      border-top: 1px dashed #dce3ec;
+      content: '';
+    }
+
+    .research__figure-label,
+    .research__figure-caption {
+      position: absolute;
+      z-index: 2;
+      display: block;
+      margin: 0;
+      color: #64748b;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      line-height: 16px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .research__figure-label {
+      top: 10px;
+      left: 16px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: #64748b;
+    }
+
+    .research__figure-caption {
+      bottom: 10px;
+      left: 16px;
+      color: var(--color-chemistry);
+    }
+
+    .research__visual--genomic .research__figure-label {
+      color: #94a3b8;
+    }
+
+    .research__visual--genomic .research__figure-caption {
+      color: #93c5fd;
+    }
+
+    .research__visual--chemistry .research__image-stage {
+      inset: 30px 8px 40px;
+    }
+
+    .research__complex-parallax {
+      inset: 0;
+    }
+
+    .research__complex-float {
+      inset: 0;
+    }
+
+    .research__visual--genomic .research__image-stage {
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .research__genomic-image {
+      inset: 0;
+    }
+
+    .research__visual--genomic::after {
+      z-index: 1;
+      background:
+        linear-gradient(90deg, #0d1219 0%, rgb(13 18 25 / 85%) 8%, transparent 30%),
+        linear-gradient(0deg, #0d1219 0%, rgb(13 18 25 / 76%) 15%, transparent 34%);
+    }
+
+    .research__visual--genomic .research__figure-label {
+      color: #cbd5e1;
+    }
+
+  }
+
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .research__divider,
+    .research__study {
+      will-change: transform, opacity;
+    }
+  }
+</style>

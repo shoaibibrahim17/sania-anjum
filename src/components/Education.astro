@@ -1,0 +1,863 @@
+---
+import { profile } from '../data/profile';
+
+const education = profile.education;
+const postgraduate = education.postgraduate;
+const undergraduate = education.undergraduate;
+const certification = education.certification;
+---
+
+<section class="education" id="education" aria-labelledby="education-title">
+  <div class="education__divider" aria-hidden="true"></div>
+  <div class="education__inner">
+    <header class="education__header">
+      <div>
+        <p class="education__eyebrow education__eyebrow--desktop">
+          {education.desktopSectionLabel}
+        </p>
+        <p class="education__eyebrow education__eyebrow--mobile">
+          {education.mobileSectionLabel}
+        </p>
+        <h2 class="education__title" id="education-title">
+          {education.title}{' '}
+          <em>{education.titleAccent}</em>
+        </h2>
+      </div>
+      <p class="education__intro">{education.intro}</p>
+    </header>
+
+    <div class="education__panels">
+      <article
+        class="education__degree-ledger"
+        data-education-panel="degrees"
+        aria-labelledby="postgraduate-degree-title"
+      >
+        <section class="education__postgraduate">
+          <div class="education__postgraduate-heading">
+            <p class="education__degree-label">
+              <span class="education__verified-dot" aria-hidden="true"></span>
+              <span class="education__degree-label--desktop">
+                {postgraduate.desktopLabel}
+              </span>
+              <span class="education__degree-label--mobile">
+                {postgraduate.mobileLabel}
+              </span>
+            </p>
+            <span
+              class="education__verified-pill"
+              data-status={postgraduate.verified ? 'verified' : undefined}
+            >
+              {postgraduate.verified ? 'VERIFIED' : 'NOT VERIFIED'}
+            </span>
+          </div>
+
+          <h3 class="education__postgraduate-title" id="postgraduate-degree-title">
+            <span class="education__desktop-copy">{postgraduate.degree}</span>
+            <span class="education__mobile-copy">{postgraduate.mobileDegree}</span>
+          </h3>
+
+          <p class="education__postgraduate-meta">
+            <span class="education__desktop-copy">
+              {postgraduate.institution} · {postgraduate.graduationYear}
+            </span>
+            <span class="education__mobile-copy">
+              {postgraduate.mobileInstitution} · {postgraduate.mobileGraduationYear}
+            </span>
+          </p>
+
+          <ul class="education__disciplines" aria-label="Verified chemistry disciplines">
+            {
+              postgraduate.disciplines.map((discipline) => (
+                <li
+                  class:list={[
+                    'education__discipline',
+                    `education__discipline--${discipline.tone}`,
+                  ]}
+                  data-status={discipline.status}
+                >
+                  <span class="education__desktop-copy">{discipline.label}</span>
+                  <span class="education__mobile-copy">{discipline.mobileLabel}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <div class="education__rule education__rule--undergraduate" aria-hidden="true"></div>
+
+        <section class="education__undergraduate" aria-labelledby="undergraduate-degree-title">
+          <p class="education__undergraduate-label">
+            <span class="education__desktop-copy">{undergraduate.desktopLabel}</span>
+            <span class="education__mobile-copy">{undergraduate.mobileLabel}</span>
+          </p>
+          <div class="education__undergraduate-heading">
+            <h3 class="education__undergraduate-title" id="undergraduate-degree-title">
+              <span class="education__desktop-copy">{undergraduate.degree}</span>
+              <span class="education__mobile-copy">{undergraduate.mobileDegree}</span>
+            </h3>
+            <span class="education__year-pill">{undergraduate.year}</span>
+          </div>
+          <p class="education__undergraduate-meta">
+            <span class="education__desktop-copy">
+              {undergraduate.institution} · {undergraduate.year}
+            </span>
+            <span class="education__mobile-copy">{undergraduate.mobileInstitution}</span>
+          </p>
+          <p class="education__undergraduate-summary">{undergraduate.summary}</p>
+        </section>
+
+        <div class="education__rule education__rule--training" aria-hidden="true"></div>
+
+        <ol class="education__training-strip" aria-label="Core postgraduate training">
+          {
+            education.training.map((item) => (
+              <li class="education__training-strip-item" data-education-training-row>
+                <span class="education__training-strip-label">{item.mobileLabel}</span>
+                <span class="education__training-strip-title">{item.mobileTitle}</span>
+                <span class="education__training-strip-detail">{item.mobileDetail}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </article>
+
+      <article
+        class="education__training-panel"
+        data-education-panel="training"
+        aria-labelledby="training-panel-title"
+      >
+        <header class="education__training-header">
+          <h3 id="training-panel-title">{education.trainingTitle}</h3>
+        </header>
+        <div class="education__training-rule" aria-hidden="true"></div>
+        <ol class="education__training-list">
+          {
+            education.training.map((item) => (
+              <li class="education__training-row" data-education-training-row>
+                <span class="education__training-index">{item.index}</span>
+                <div>
+                  <h4>{item.title}</h4>
+                  <p>{item.detail}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <aside
+          class="education__certification education__certification--desktop"
+          data-status={certification.status}
+          aria-label={certification.label}
+        >
+          <p class="education__certification-label">
+            <span class="education__certification-ring" aria-hidden="true"></span>
+            {certification.label}
+          </p>
+          <p class="education__certification-note">{certification.note}</p>
+        </aside>
+      </article>
+
+      <aside
+        class="education__certification education__certification--mobile"
+        data-education-panel="certification"
+        data-status={certification.status}
+        aria-label={certification.label}
+      >
+        <p class="education__certification-label">
+          <span class="education__certification-ring" aria-hidden="true"></span>
+          {certification.label}
+        </p>
+        <p class="education__certification-note">{certification.note}</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .education {
+    padding: 0 0 48px;
+    background: var(--color-canvas);
+    scroll-margin-top: 100px;
+  }
+
+  .education__divider {
+    width: min(1224px, calc(100% - 32px));
+    height: 1px;
+    margin: 0 auto;
+    background: var(--color-hairline);
+    transform-origin: left center;
+  }
+
+  .education__inner {
+    width: min(1224px, calc(100% - 32px));
+    margin: 68px auto 0;
+  }
+
+  .education__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 364px;
+    align-items: end;
+    column-gap: 40px;
+    width: min(1164px, 100%);
+    margin-bottom: 44px;
+  }
+
+  .education__eyebrow {
+    margin: 0;
+    color: var(--color-chemistry);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 18px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .education__eyebrow--mobile,
+  .education__degree-label--mobile,
+  .education__mobile-copy,
+  .education__year-pill,
+  .education__training-strip {
+    display: none;
+  }
+
+  .education__title {
+    margin: 34px 0 0;
+    color: var(--color-ink-primary);
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 42px;
+  }
+
+  .education__title em {
+    color: var(--color-chemistry);
+    font-family: var(--font-editorial);
+    font-size: 1.12em;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .education__intro {
+    max-width: 364px;
+    margin: 0 0 11px;
+    color: var(--color-ink-secondary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 25px;
+  }
+
+  .education__panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1.83fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .education__degree-ledger,
+  .education__training-panel {
+    border: 1px solid var(--color-hairline);
+    border-radius: 17px;
+    background: var(--color-surface);
+    box-shadow: 0 8px 24px rgb(15 20 27 / 3%);
+  }
+
+  .education__degree-ledger {
+    height: 529px;
+    padding: 30px 31px;
+  }
+
+  .education__postgraduate-heading {
+    display: flex;
+    min-height: 31px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .education__degree-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--color-chemistry);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 16px;
+  }
+
+  .education__verified-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--color-chemistry);
+  }
+
+  .education__verified-pill {
+    display: inline-flex;
+    min-width: 93px;
+    min-height: 31px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--color-chemistry-tint);
+    color: var(--color-chemistry);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 14px;
+    text-transform: uppercase;
+  }
+
+  .education__postgraduate-title,
+  .education__undergraduate-title {
+    margin: 0;
+    color: var(--color-ink-primary);
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 30px;
+  }
+
+  .education__postgraduate-title {
+    margin-top: 9px;
+  }
+
+  .education__postgraduate-meta,
+  .education__undergraduate-meta {
+    margin: 0;
+    color: var(--color-chemistry);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    line-height: 17px;
+  }
+
+  .education__postgraduate-meta {
+    margin-top: 22px;
+  }
+
+  .education__disciplines {
+    display: flex;
+    width: 588px;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .education__discipline {
+    display: inline-flex;
+    min-height: 39px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    border: 1px solid var(--color-hairline);
+    border-radius: 8px;
+    background: #f6f8fb;
+    color: var(--color-ink-primary);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
+  .education__discipline--chemistry {
+    border-color: transparent;
+    background: var(--color-chemistry-tint);
+    color: var(--color-chemistry);
+  }
+
+  .education__rule {
+    height: 1px;
+    background: #e2e8f0;
+  }
+
+  .education__rule--undergraduate {
+    margin: 40px 0 0;
+  }
+
+  .education__undergraduate {
+    margin-top: 29px;
+  }
+
+  .education__undergraduate-label {
+    margin: 0;
+    color: #64748b;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 16px;
+  }
+
+  .education__undergraduate-heading {
+    display: flex;
+    align-items: center;
+    margin-top: 40px;
+  }
+
+  .education__undergraduate-title {
+    max-width: 390px;
+  }
+
+  .education__undergraduate-meta {
+    margin-top: 30px;
+    color: #64748b;
+  }
+
+  .education__undergraduate-summary {
+    margin: 20px 0 0;
+    color: var(--color-ink-secondary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+  }
+
+  .education__rule--training {
+    display: none;
+  }
+
+  .education__training-panel {
+    height: 682px;
+    overflow: hidden;
+  }
+
+  .education__training-header {
+    display: flex;
+    height: 70px;
+    align-items: center;
+    padding: 0 23px;
+    border-bottom: 1px solid var(--color-hairline);
+    background: #f8fafc;
+  }
+
+  .education__training-header h3 {
+    max-width: 210px;
+    margin: 0;
+    color: var(--color-ink-primary);
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  .education__training-rule {
+    height: 1px;
+    margin-top: 37px;
+    background: var(--color-hairline);
+  }
+
+  .education__training-list {
+    display: grid;
+    gap: 15px;
+    margin: 17px 23px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .education__training-row {
+    display: grid;
+    grid-template-columns: 15px minmax(0, 1fr);
+    column-gap: 15px;
+    min-height: 104px;
+    padding-bottom: 29px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .education__training-row:last-child {
+    min-height: 74px;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .education__training-index {
+    padding-top: 3px;
+    color: var(--color-chemistry);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 16px;
+  }
+
+  .education__training-row h4 {
+    margin: 0;
+    color: var(--color-ink-primary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 21px;
+  }
+
+  .education__training-row p {
+    max-width: 270px;
+    margin: 9px 0 0;
+    color: #64748b;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+  }
+
+  .education__certification {
+    border: 1px solid #c7d2fe;
+    border-radius: 10px;
+    background: #f3f6ff;
+  }
+
+  .education__certification--desktop {
+    height: 189px;
+    margin: 40px 15px 0;
+    padding: 18px 15px;
+  }
+
+  .education__certification-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: var(--color-ai);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 16px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .education__certification-ring {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border: 1px solid var(--color-ai);
+    border-radius: 50%;
+  }
+
+  .education__certification-note {
+    max-width: 265px;
+    margin: 28px 0 0;
+    color: #475569;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+  }
+
+  .education__certification--mobile {
+    display: none;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .education__header {
+      grid-template-columns: minmax(0, 1fr) minmax(250px, 364px);
+      column-gap: 24px;
+    }
+
+    .education__panels {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .education__degree-ledger,
+    .education__training-panel {
+      height: auto;
+      min-height: 0;
+    }
+
+    .education__training-panel {
+      padding-bottom: 16px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .education {
+      padding-bottom: 32px;
+    }
+
+    .education__divider {
+      width: calc(100vw - 32px);
+    }
+
+    .education__inner {
+      width: calc(100vw - 32px);
+      margin: 28px 0 0 16px;
+    }
+
+    .education__header {
+      display: block;
+      width: 100%;
+      margin-bottom: 29px;
+    }
+
+    .education__eyebrow--desktop,
+    .education__degree-label--desktop,
+    .education__desktop-copy,
+    .education__intro,
+    .education__undergraduate-summary,
+    .education__training-panel {
+      display: none;
+    }
+
+    .education__eyebrow--mobile,
+    .education__mobile-copy,
+    .education__year-pill,
+    .education__training-strip {
+      display: initial;
+    }
+
+    .education__eyebrow--mobile {
+      display: block;
+    }
+
+    .education__title {
+      margin-top: 7px;
+      font-size: 30px;
+      letter-spacing: -0.035em;
+      line-height: 35px;
+      white-space: nowrap;
+    }
+
+    .education__title em {
+      font-size: 1.08em;
+    }
+
+    .education__panels {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .education__degree-ledger {
+      height: auto;
+      min-height: 385px;
+      padding: 13px 10px 21px 15px;
+      border-radius: 17px;
+      box-shadow: none;
+    }
+
+    .education__postgraduate-heading {
+      min-height: 26px;
+      margin-right: -11px;
+    }
+
+    .education__degree-label {
+      gap: 7px;
+      font-size: 11px;
+      line-height: 16px;
+    }
+
+    .education__verified-dot {
+      width: 7px;
+      height: 7px;
+    }
+
+    .education__verified-pill {
+      min-width: 83px;
+      min-height: 26px;
+      font-size: 10px;
+    }
+
+    .education__postgraduate-title,
+    .education__undergraduate-title {
+      font-size: 22px;
+      letter-spacing: -0.005em;
+      line-height: 28px;
+    }
+
+    .education__postgraduate-title {
+      margin-top: 3px;
+    }
+
+    .education__postgraduate-meta {
+      margin-top: 11px;
+      font-size: 11px;
+      line-height: 17px;
+      white-space: nowrap;
+    }
+
+    .education__disciplines {
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      margin-top: 17px;
+    }
+
+    .education__discipline {
+      min-height: 31px;
+      padding: 0 12px;
+      border-radius: 7px;
+      font-size: 14px;
+      line-height: 21px;
+    }
+
+    .education__rule--undergraduate {
+      margin-top: 17px;
+    }
+
+    .education__undergraduate {
+      margin-top: 12px;
+    }
+
+    .education__undergraduate-label {
+      font-size: 11px;
+      line-height: 16px;
+    }
+
+    .education__undergraduate-heading {
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 7px;
+    }
+
+    .education__undergraduate-title {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .education__year-pill {
+      display: inline-flex;
+      min-width: 69px;
+      min-height: 27px;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-hairline);
+      border-radius: 7px;
+      background: #f6f8fb;
+      color: #64748b;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      line-height: 17px;
+    }
+
+    .education__undergraduate-meta {
+      margin-top: 8px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      letter-spacing: 0;
+      line-height: 21px;
+    }
+
+    .education__rule--training {
+      display: block;
+      margin-top: 19px;
+    }
+
+    .education__training-strip {
+      display: grid;
+      grid-template-columns: 104px 104px minmax(0, 1fr);
+      gap: 10px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .education__training-strip-item {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .education__training-strip-item + .education__training-strip-item::before {
+      position: absolute;
+      top: 3px;
+      bottom: 0;
+      left: -10px;
+      width: 1px;
+      background: var(--color-hairline);
+      content: '';
+    }
+
+    .education__training-strip-label {
+      color: var(--color-chemistry);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      line-height: 16px;
+      white-space: nowrap;
+    }
+
+    .education__training-strip-title,
+    .education__training-strip-detail {
+      color: var(--color-ink-primary);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 21px;
+    }
+
+    .education__training-strip-title {
+      margin-top: 7px;
+    }
+
+    .education__training-strip-detail {
+      margin-top: 8px;
+      color: #64748b;
+      white-space: nowrap;
+    }
+
+    .education__certification--desktop {
+      display: none;
+    }
+
+    .education__certification--mobile {
+      display: block;
+      min-height: 111px;
+      padding: 14px 15px 13px;
+      border-radius: 16px;
+      box-shadow: none;
+    }
+
+    .education__certification-label {
+      gap: 8px;
+      font-size: 11px;
+      line-height: 16px;
+    }
+
+    .education__certification-note {
+      max-width: none;
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 21px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .education__training-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .education__training-strip-item:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .education__training-strip-item:last-child::before {
+      display: none;
+    }
+  }
+
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .education__divider,
+    .education__degree-ledger,
+    .education__training-panel,
+    .education__training-row {
+      will-change: transform, opacity;
+    }
+  }
+</style>

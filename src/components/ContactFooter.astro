@@ -1,0 +1,929 @@
+---
+import { Image } from 'astro:assets';
+import { profile } from '../data/profile';
+import orbitalArc from '../assets/3d/Obsidian Orbital Precision Arc (Footer Contact Depth).png';
+
+const contact = profile.contact;
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="contact__divider" aria-hidden="true"></div>
+  <div class="contact__inner">
+    <article class="contact__card" data-contact-card>
+      <div
+        class="contact__arc"
+        data-motion-scroll="orbital-arc"
+        data-motion-opacity="0.8"
+        aria-hidden="true"
+      >
+        <div class="contact__arc-idle" data-motion-idle="orbital-arc">
+          <Image
+            src={orbitalArc}
+            alt=""
+            width={1440}
+            height={810}
+            widths={[480, 960, 1440]}
+            sizes="(max-width: 767px) 100vw, 68vw"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+      <div class="contact__intro">
+        <div class="contact__topline">
+          <p class="contact__eyebrow">
+            <span class="contact__section-label--desktop">{contact.sectionLabel}</span>
+            <span class="contact__section-label--mobile">{contact.mobileSectionLabel}</span>
+          </p>
+          <span class="contact__availability">
+            <span aria-hidden="true"></span>
+            {contact.availabilityPill}
+            <span class="contact__visually-hidden">{contact.availability}</span>
+          </span>
+        </div>
+
+        <h2 class="contact__title" id="contact-title">
+          {contact.titleLead}{' '}
+          <em>{contact.titleAccent}</em>{' '}
+          {contact.titleEnd}
+        </h2>
+        <p class="contact__summary">{contact.summary}</p>
+        <p class="contact__detail">
+          <span class="contact__detail-marker" aria-hidden="true"></span>
+          <span class="contact__detail-copy">
+            {contact.location} · {contact.detailLabel}
+          </span>
+        </p>
+      </div>
+
+      <div class="contact__actions" role="group" aria-label="Direct contact links">
+        <article class="contact__row" data-contact-row>
+          <span class="contact__icon contact__icon--email" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="6" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5" />
+              <path d="m5 7 7 6 7-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <div class="contact__row-copy">
+            <p class="contact__row-label contact__row-label--email">{contact.emailLabel}</p>
+            <p class="contact__row-value">{contact.email}</p>
+          </div>
+          <button
+            class="contact__copy"
+            type="button"
+            data-copy-email={contact.email}
+            data-copy-success={contact.copySuccess}
+            data-copy-error={contact.copyError}
+            aria-label={contact.copyEmailLabel}
+            title={contact.copyEmailLabel}
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="7" y="6" width="9" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+              <path d="M12.5 6V4.5A1.5 1.5 0 0 0 11 3H5.5A1.5 1.5 0 0 0 4 4.5v8A1.5 1.5 0 0 0 5.5 14H7" stroke="currentColor" stroke-width="1.4" />
+            </svg>
+          </button>
+          <a
+            class="contact__row-cta contact__row-cta--email"
+            href={contact.emailHref}
+            aria-label={contact.emailActionLabel}
+          >
+            <span>{contact.emailActionLabel}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="contact__row" data-contact-row>
+          <span class="contact__icon contact__icon--linkedin" aria-hidden="true">in</span>
+          <div class="contact__row-copy">
+            <p class="contact__row-label contact__row-label--linkedin">{contact.linkedinRowLabel}</p>
+            <p class="contact__row-value">{contact.linkedinDisplay}</p>
+          </div>
+          <a
+            class="contact__row-cta contact__row-cta--linkedin"
+            href={contact.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Connect on LinkedIn (${contact.linkedinDisplay})`}
+          >
+            <span>{contact.linkedinActionLabel}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+        <p class="contact__copy-status" data-copy-status role="status" aria-live="polite"></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer class="colophon">
+  <div class="colophon__inner">
+    <a class="colophon__brand" href="#home" aria-label={`${profile.name} home`}>
+      <img
+        class="colophon__brand-mark"
+        src="/assets/brand-logo/brand-mark.webp"
+        alt=""
+        width="28"
+        height="28"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      />
+      <span class="colophon__name">{profile.name}</span>
+      <span class="colophon__degree">/ {profile.degree}</span>
+    </a>
+
+    <nav class="colophon__links" aria-label="Footer navigation">
+      {
+        contact.footerLinks.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))
+      }
+    </nav>
+
+    <div class="colophon__meta">
+      <p>{contact.copyright}</p>
+      <a class="colophon__top" href="#home">{contact.topLabel}</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+  const copyStatus = document.querySelector<HTMLElement>('[data-copy-status]');
+
+  copyButton?.addEventListener('click', async () => {
+    if (!copyStatus) {
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(copyButton.dataset.copyEmail ?? '');
+      copyStatus.textContent = copyButton.dataset.copySuccess ?? '';
+    } catch {
+      copyStatus.textContent = copyButton.dataset.copyError ?? '';
+    }
+  });
+</script>
+
+<style>
+  .contact {
+    padding: 0 0 39px;
+    background: var(--color-canvas);
+    scroll-margin-top: 100px;
+  }
+
+  .contact__divider {
+    width: min(1224px, calc(100% - 32px));
+    height: 1px;
+    margin: 0 auto;
+    background: var(--color-hairline);
+    transform-origin: left center;
+  }
+
+  .contact__inner,
+  .colophon__inner {
+    width: min(1224px, calc(100% - 32px));
+    margin: 0 auto;
+  }
+
+  .contact__inner {
+    margin-top: 50px;
+  }
+
+  .contact__card {
+    position: relative;
+    display: grid;
+    min-height: 412px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid #1e293b;
+    border-radius: 20px;
+    background: #0d1219;
+    color: #f8fafc;
+    isolation: isolate;
+  }
+
+  .contact__arc {
+    position: absolute;
+    z-index: 0;
+    right: -4%;
+    bottom: -8%;
+    width: 68%;
+    height: 108%;
+    opacity: 0.8;
+    mix-blend-mode: screen;
+    -webkit-mask-image: radial-gradient(
+      ellipse at 68% 66%,
+      #000 24%,
+      rgb(0 0 0 / 82%) 56%,
+      transparent 96%
+    );
+    mask-image: radial-gradient(
+      ellipse at 68% 66%,
+      #000 24%,
+      rgb(0 0 0 / 82%) 56%,
+      transparent 96%
+    );
+    pointer-events: none;
+  }
+
+  .contact__arc-idle {
+    position: absolute;
+    inset: 0;
+  }
+
+  .contact__arc img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right bottom;
+  }
+
+  .contact__card::before,
+  .contact__card::after {
+    position: absolute;
+    z-index: -1;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    content: '';
+    pointer-events: none;
+    filter: blur(2px);
+  }
+
+  .contact__card::before {
+    top: -240px;
+    left: -100px;
+    background: radial-gradient(circle, rgb(15 118 110 / 20%), transparent 68%);
+  }
+
+  .contact__card::after {
+    right: -180px;
+    bottom: -300px;
+    background: radial-gradient(circle, rgb(46 71 194 / 19%), transparent 68%);
+  }
+
+  .contact__intro {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    padding: 38px 40px 38px 50px;
+  }
+
+  .contact__topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .contact__eyebrow {
+    margin: 0;
+    color: #2dd4bf;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 18px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .contact__section-label--mobile {
+    display: none;
+  }
+
+  .contact__availability {
+    display: inline-flex;
+    min-height: 28px;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 7px;
+    padding: 0 10px;
+    border: 1px solid rgb(45 212 191 / 35%);
+    border-radius: 999px;
+    background: rgb(15 118 110 / 28%);
+    color: #5eead4;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+
+  .contact__availability > span:first-child {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 50%;
+    background: #2dd4bf;
+  }
+
+  .contact__visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .contact__title {
+    max-width: 500px;
+    margin: 27px 0 0;
+    color: #f8fafc;
+    font-family: var(--font-display);
+    font-size: clamp(32px, 3.1vw, 44px);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.12;
+  }
+
+  .contact__title em {
+    color: #5eead4;
+    font-family: var(--font-editorial);
+    font-size: 1.13em;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+  }
+
+  .contact__summary {
+    max-width: 430px;
+    margin: 14px 0 0;
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .contact__detail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 25px 0 0;
+    color: #94a3b8;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.07em;
+    line-height: 15px;
+    white-space: normal;
+  }
+
+  .contact__detail-marker {
+    width: 5px;
+    height: 5px;
+    flex: 0 0 5px;
+    border-radius: 50%;
+    background: #0f766e;
+  }
+
+  .contact__detail-copy {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .contact__actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    min-width: 0;
+    padding: 40px 48px 40px 40px;
+    border-left: 1px solid #1e293b;
+  }
+
+  .contact__row {
+    display: flex;
+    min-width: 0;
+    min-height: 106px;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #243247;
+    border-radius: 12px;
+    background: rgb(19 27 38 / 80%);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition: border-color 160ms ease;
+  }
+
+  .contact__icon {
+    display: grid;
+    width: 48px;
+    height: 52px;
+    flex: 0 0 48px;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 10px;
+  }
+
+  .contact__icon svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .contact__icon--email {
+    border-color: rgb(45 212 191 / 25%);
+    background: rgb(15 118 110 / 24%);
+    color: #5eead4;
+  }
+
+  .contact__icon--linkedin {
+    border-color: rgb(96 165 250 / 28%);
+    background: rgb(46 71 194 / 25%);
+    color: #93c5fd;
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.06em;
+  }
+
+  .contact__row-copy {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .contact__row-label,
+  .contact__row-value {
+    overflow: hidden;
+    margin: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .contact__row-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 14px;
+  }
+
+  .contact__row-label--email {
+    color: #5eead4;
+  }
+
+  .contact__row-label--linkedin {
+    color: #93c5fd;
+  }
+
+  .contact__row-value {
+    margin-top: 5px;
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+  }
+
+  .contact__copy,
+  .contact__row-cta {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    color: #f8fafc;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .contact__copy {
+    width: 44px;
+    padding: 0;
+    background: transparent;
+  }
+
+  .contact__copy svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .contact__row-cta {
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .contact__row-cta--email {
+    border-color: #ffffff;
+    background: #ffffff;
+    color: #0f141b;
+  }
+
+  .contact__row-cta--linkedin {
+    border-color: #334155;
+    background: #1e293b;
+    color: #e2e8f0;
+  }
+
+  .contact__copy-status {
+    min-height: 16px;
+    margin: -9px 0 -7px;
+    color: #93c5fd;
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  .colophon {
+    border-top: 1px solid var(--color-hairline);
+    background: var(--color-canvas);
+  }
+
+  .colophon__inner {
+    display: flex;
+    min-height: 94px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .colophon__brand,
+  .colophon__meta {
+    display: flex;
+    align-items: center;
+  }
+
+  .colophon__brand {
+    min-width: 250px;
+    color: var(--color-ink-primary);
+    text-decoration: none;
+  }
+
+  .colophon__brand-mark {
+    display: block;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    object-fit: contain;
+  }
+
+  .colophon__name {
+    margin-left: 10px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .colophon__degree {
+    margin-left: 8px;
+    color: var(--color-ink-secondary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .colophon__links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .colophon__links a {
+    color: #52606d;
+    font-size: 12px;
+    line-height: 20px;
+    text-decoration: none;
+  }
+
+  .colophon__links a:hover {
+    color: var(--color-ink-primary);
+  }
+
+  .colophon__meta {
+    min-width: 250px;
+    justify-content: flex-end;
+    gap: 16px;
+  }
+
+  .colophon__meta p {
+    margin: 0;
+    color: #52606d;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .colophon__top {
+    display: inline-flex;
+    min-width: 65px;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-hairline);
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--color-ink-primary);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-decoration: none;
+  }
+
+  .contact__copy:focus-visible,
+  .contact__row-cta:focus-visible,
+  .contact__row:focus-within {
+    outline: 2px solid #5eead4;
+    outline-offset: 3px;
+  }
+
+  .colophon__brand:focus-visible,
+  .colophon__links a:focus-visible,
+  .colophon__top:focus-visible {
+    outline-color: var(--color-chemistry);
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .colophon__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) max-content;
+      gap: 12px 24px;
+      padding: 16px 0;
+    }
+
+    .colophon__brand,
+    .colophon__meta {
+      min-width: 0;
+    }
+
+    .colophon__links {
+      grid-column: 2;
+      justify-content: flex-end;
+      gap: clamp(12px, 1.8vw, 20px);
+    }
+
+    .colophon__meta {
+      grid-column: 1 / -1;
+      justify-content: space-between;
+    }
+  }
+
+  @media (hover: hover) {
+    .contact__row:hover {
+      border-color: #334155;
+    }
+
+    .contact__copy:hover,
+    .contact__row-cta--linkedin:hover {
+      background: #263445;
+    }
+
+    .contact__row-cta--email:hover {
+      background: #e2e8f0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .contact {
+      padding-bottom: 26px;
+    }
+
+    .contact__inner {
+      margin-top: 24px;
+    }
+
+    .contact__card {
+      min-height: 0;
+      grid-template-columns: minmax(0, 1fr);
+      border-radius: 16px;
+    }
+
+    .contact__arc {
+      right: -12%;
+      bottom: -5%;
+      width: 112%;
+      height: 100%;
+    }
+
+    .contact__intro {
+      padding: 18px 16px 14px;
+    }
+
+    .contact__topline {
+      gap: 8px;
+    }
+
+    .contact__eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .contact__section-label--desktop {
+      display: none;
+    }
+
+    .contact__section-label--mobile {
+      display: inline;
+    }
+
+    .contact__availability {
+      min-height: 25px;
+      gap: 5px;
+      padding: 0 8px;
+      font-size: 9px;
+    }
+
+    .contact__title {
+      margin-top: 20px;
+      font-size: clamp(29px, 8vw, 34px);
+      line-height: 1.1;
+    }
+
+    .contact__summary {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 21px;
+    }
+
+    .contact__detail {
+      margin-top: 14px;
+      font-size: 10px;
+      letter-spacing: 0.045em;
+    }
+
+    .contact__actions {
+      gap: 8px;
+      padding: 4px 12px 14px;
+      border-left: 0;
+    }
+
+    .contact__row {
+      min-height: 58px;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 10px;
+    }
+
+    .contact__icon {
+      width: 34px;
+      height: 36px;
+      flex-basis: 34px;
+      border-radius: 8px;
+    }
+
+    .contact__icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .contact__icon--linkedin {
+      font-size: 15px;
+    }
+
+    .contact__row-label {
+      font-size: 9px;
+      line-height: 14px;
+    }
+
+    .contact__row-value {
+      margin-top: 3px;
+      font-size: 11px;
+      line-height: 15px;
+    }
+
+    .contact__copy,
+    .contact__row-cta {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 8px;
+    }
+
+    .contact__copy {
+      width: 44px;
+    }
+
+    .contact__copy svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .contact__row-cta {
+      padding: 0 8px;
+      font-size: 10px;
+    }
+
+    .contact__row-cta span:first-child {
+      display: none;
+    }
+
+    .contact__copy-status {
+      margin: -2px 0 0;
+      font-size: 10px;
+    }
+
+    .colophon__inner {
+      min-height: 0;
+      flex-wrap: wrap;
+      gap: 12px 8px;
+      padding: 14px 0 16px;
+    }
+
+    .colophon__brand {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .colophon__brand-mark {
+      width: 26px;
+      height: 26px;
+      flex-basis: 26px;
+    }
+
+    .colophon__degree {
+      display: none;
+    }
+
+    .colophon__links {
+      order: 3;
+      width: 100%;
+      justify-content: flex-start;
+      gap: 0;
+    }
+
+    .colophon__links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .colophon__links a + a::before {
+      margin: 0 8px;
+      color: #94a3b8;
+      content: '·';
+    }
+
+    .colophon__meta {
+      display: contents;
+    }
+
+    .colophon__meta p {
+      order: 4;
+      width: 100%;
+      font-size: 9px;
+    }
+
+    .colophon__top {
+      min-width: 60px;
+      min-height: 44px;
+      margin-left: auto;
+      font-size: 9px;
+    }
+  }
+
+  @media (max-width: 370px) {
+    .contact__eyebrow {
+      font-size: 9px;
+    }
+
+    .contact__availability {
+      font-size: 8px;
+    }
+
+    .contact__detail {
+      font-size: 9px;
+    }
+
+    .contact__row-value {
+      font-size: 10px;
+    }
+
+    .contact__row {
+      gap: 6px;
+      padding: 6px;
+    }
+
+    .contact__icon {
+      width: 32px;
+      flex-basis: 32px;
+    }
+
+    .colophon__links a + a::before {
+      margin: 0 5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact__row {
+      transition: none;
+    }
+  }
+</style>

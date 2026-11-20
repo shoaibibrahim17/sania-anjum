@@ -1,0 +1,962 @@
+---
+import { Image } from 'astro:assets';
+import { profile } from '../data/profile';
+import nodeLattice from '../assets/3d/Ambient Molecular Node Lattice (Background Parallax Depth Layer).png';
+
+const capabilities = profile.capabilities;
+const tracks = profile.learningTracks;
+const developingColumns = [
+  capabilities.developing.skills.slice(0, 4),
+  capabilities.developing.skills.slice(4),
+];
+---
+
+<section class="capabilities" id="skills" aria-labelledby="capabilities-title">
+  <div class="capabilities__divider" aria-hidden="true"></div>
+  <div
+    class="capabilities__lattice"
+    data-motion-scroll="node-lattice"
+    data-motion-opacity="0.5"
+    aria-hidden="true"
+  >
+    <div class="capabilities__lattice-idle" data-motion-idle="node-lattice">
+      <Image
+        src={nodeLattice}
+        alt=""
+        width={1440}
+        height={810}
+        widths={[480, 960, 1440]}
+        sizes="(max-width: 767px) calc(82vh * 2.4889), 100vw"
+        format="webp"
+        quality={82}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </div>
+  <div class="capabilities__inner">
+    <header class="capabilities__header">
+      <div class="capabilities__heading">
+        <p class="capabilities__eyebrow capabilities__eyebrow--desktop">
+          {capabilities.desktopSectionLabel}
+        </p>
+        <p class="capabilities__eyebrow capabilities__eyebrow--mobile">
+          {capabilities.mobileSectionLabel}
+        </p>
+        <h2 class="capabilities__title" id="capabilities-title">
+          <span class="capabilities__title-desktop">{capabilities.desktopTitle}</span>
+          <span class="capabilities__title-mobile">{capabilities.mobileTitle}</span>
+          {' '}
+          <em>{capabilities.titleAccent}</em>
+        </h2>
+      </div>
+
+      <ul class="capabilities__legend" aria-label="Capability status legend">
+        <li class="capabilities__legend-item capabilities__legend-item--verified">
+          <span class="capabilities__marker" aria-hidden="true"></span>
+          <span>{capabilities.legend.verified}</span>
+        </li>
+        <li class="capabilities__legend-item capabilities__legend-item--learning">
+          <span class="capabilities__marker" aria-hidden="true"></span>
+          <span>{capabilities.legend.learning}</span>
+        </li>
+      </ul>
+    </header>
+
+    <div class="capabilities__panels">
+      <article
+        class="capabilities__panel capabilities__panel--verified"
+        data-capabilities-panel="verified"
+        aria-labelledby="verified-foundation-title"
+      >
+        <header class="capabilities__foundation-header">
+          <span class="capabilities__foundation-marker" aria-hidden="true"></span>
+          <h3 id="verified-foundation-title">
+            <span class="capabilities__foundation-title--desktop">
+              {capabilities.verifiedFoundation.desktopTitle}
+            </span>
+            <span class="capabilities__foundation-title--mobile">
+              {capabilities.verifiedFoundation.mobileTitle}
+            </span>
+          </h3>
+          <span class="capabilities__status capabilities__status--verified">
+            {capabilities.verifiedFoundation.pill}
+          </span>
+        </header>
+
+        <div class="capabilities__verified-rows">
+          {
+            capabilities.verifiedFoundation.groups.map((group) => (
+              <section
+                class="capabilities__verified-row"
+                data-capability-row
+                data-status={group.status}
+                aria-label={group.mobileLabel}
+              >
+                <div class="capabilities__category">
+                  <p class="capabilities__category-index capabilities__category-index--desktop">
+                    {group.desktopLabel}
+                  </p>
+                  <p class="capabilities__category-index capabilities__category-index--mobile">
+                    {group.mobileLabel}
+                  </p>
+                  <p class="capabilities__category-title">{group.title}</p>
+                  <p class="capabilities__category-detail">{group.detail}</p>
+                </div>
+
+                <ul class="capabilities__skills capabilities__skills--desktop">
+                  {group.skills.map((skill) => (
+                    <li
+                      class:list={[
+                        'capabilities__skill-chip',
+                        `capabilities__skill-chip--${skill.tone}`,
+                      ]}
+                      data-status={skill.status}
+                    >
+                      {skill.label}
+                    </li>
+                  ))}
+                </ul>
+
+                <ul class="capabilities__skills capabilities__skills--mobile">
+                  {group.mobileSkills.map((skill) => (
+                    <li
+                      class:list={[
+                        'capabilities__skill-chip',
+                        `capabilities__skill-chip--${skill.tone}`,
+                      ]}
+                      aria-label={skill.ariaLabel}
+                      data-status={skill.status}
+                    >
+                      {skill.label}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          }
+        </div>
+      </article>
+
+      <article
+        class="capabilities__panel capabilities__panel--developing"
+        data-capabilities-panel="developing"
+        aria-labelledby="developing-title"
+      >
+        <header class="capabilities__developing-header">
+          <span class="capabilities__developing-marker" aria-hidden="true"></span>
+          <h3 id="developing-title">{capabilities.developing.title}</h3>
+          <span class="capabilities__status capabilities__status--developing">
+            {capabilities.developing.pill}
+          </span>
+        </header>
+
+        <p class="capabilities__transparency-note">
+          {capabilities.developing.transparencyNote}
+        </p>
+
+        <div class="capabilities__developing-skills" aria-label="Skills in development">
+          {
+            developingColumns.map((column) => (
+              <ul>
+                {column.map((skill) => (
+                  <li data-status={skill.status}>
+                    <span class="capabilities__developing-dot" aria-hidden="true" />
+                    <span>{skill.label}</span>
+                  </li>
+                ))}
+              </ul>
+            ))
+          }
+        </div>
+
+        <footer class="capabilities__planned">
+          <p class="capabilities__planned-label">{capabilities.developing.plannedTracksLabel}</p>
+          <p class="capabilities__planned-intro">{capabilities.developing.plannedTracksIntro}</p>
+          <ul class="capabilities__platforms" aria-label="Planned learning tracks, not yet certified">
+            {tracks.map((track) => (
+              <li data-status={track.status}>{track.name}</li>
+            ))}
+          </ul>
+          <div class="capabilities__platforms-mobile" aria-label="Planned learning tracks, not yet certified">
+            <p>
+              {tracks.slice(0, 3).map((track) => track.name).join(' · ')}
+            </p>
+            <p>{tracks.slice(3).map((track) => track.name).join(' · ')}</p>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .capabilities {
+    position: relative;
+    isolation: isolate;
+    padding: 0 0 48px;
+    background: var(--color-canvas);
+    scroll-margin-top: 100px;
+  }
+
+  .capabilities__lattice {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0.36;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(
+      ellipse 78% 52% at 50% 34%,
+      #000 58%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 78% 52% at 50% 34%,
+      #000 58%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  .capabilities__lattice-idle {
+    position: absolute;
+    inset: 0;
+  }
+
+  .capabilities__lattice img {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    display: block;
+    width: min(1440px, 100vw);
+    max-width: none;
+    height: auto;
+    object-fit: cover;
+    object-position: center 24%;
+    transform: translateX(-50%);
+    filter: contrast(1.12);
+  }
+
+  @media (min-width: 768px) {
+    .capabilities__lattice {
+      opacity: 0.5;
+    }
+  }
+
+  .capabilities__divider {
+    position: relative;
+    z-index: 10;
+    width: min(1224px, calc(100% - 32px));
+    height: 1px;
+    margin: 0 auto;
+    background: var(--color-hairline);
+    transform-origin: left center;
+  }
+
+  .capabilities__inner {
+    position: relative;
+    z-index: 10;
+    width: min(1224px, calc(100% - 32px));
+    margin: 62px auto 0;
+  }
+
+  .capabilities__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 39px;
+  }
+
+  .capabilities__eyebrow {
+    margin: 0;
+    color: var(--color-chemistry);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 18px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .capabilities__eyebrow--mobile,
+  .capabilities__title-mobile,
+  .capabilities__foundation-title--mobile,
+  .capabilities__category-index--mobile,
+  .capabilities__skills--mobile,
+  .capabilities__platforms-mobile {
+    display: none;
+  }
+
+  .capabilities__title {
+    margin: 27px 0 0;
+    color: var(--color-ink-primary);
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 42px;
+  }
+
+  .capabilities__title em {
+    color: var(--color-ai);
+    font-family: var(--font-editorial);
+    font-size: 1.08em;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .capabilities__legend {
+    display: flex;
+    justify-self: end;
+    align-items: center;
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .capabilities__legend-item {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1px solid var(--color-hairline);
+    border-radius: 999px;
+    background: var(--color-surface);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+
+  .capabilities__legend-item + .capabilities__legend-item {
+    margin-left: -1px;
+  }
+
+  .capabilities__legend-item--verified {
+    color: var(--color-ink-primary);
+  }
+
+  .capabilities__legend-item--learning {
+    color: var(--color-ai);
+  }
+
+  .capabilities__marker {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+  }
+
+  .capabilities__legend-item--verified .capabilities__marker,
+  .capabilities__foundation-marker {
+    border: 0;
+    background: var(--color-chemistry);
+  }
+
+  .capabilities__panels {
+    display: grid;
+    grid-template-columns: minmax(0, 91fr) minmax(0, 59fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .capabilities__panel {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-hairline);
+    border-radius: 17px;
+    background: rgb(255 255 255 / 82%);
+  }
+
+  .capabilities__panel--verified {
+    height: 672px;
+  }
+
+  .capabilities__panel--developing {
+    position: relative;
+    height: 662px;
+    border-color: #c7d2fe;
+    isolation: isolate;
+  }
+
+  .capabilities__foundation-header {
+    display: flex;
+    min-height: 103px;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 21px 27px 29px;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .capabilities__foundation-marker,
+  .capabilities__developing-marker {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 auto;
+    margin-top: 9px;
+    border-radius: 50%;
+  }
+
+  .capabilities__foundation-header h3 {
+    max-width: 450px;
+    margin: 0;
+    color: var(--color-ink-primary);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  .capabilities__status {
+    display: inline-flex;
+    min-height: 27px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 14px;
+    text-align: center;
+  }
+
+  .capabilities__status--verified {
+    min-width: 100px;
+    padding: 0 12px;
+    background: var(--color-chemistry-tint);
+    color: var(--color-chemistry);
+  }
+
+  .capabilities__status--developing {
+    min-width: 114px;
+    padding: 0 12px;
+    background: var(--color-ai-tint);
+    color: var(--color-ai);
+  }
+
+  .capabilities__verified-row {
+    position: relative;
+    display: grid;
+    height: 189px;
+    grid-template-columns: 168px minmax(0, 1fr);
+    padding: 24px 27px 20px;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .capabilities__verified-row:last-child {
+    border-bottom: 0;
+  }
+
+  .capabilities__category-index,
+  .capabilities__category-title,
+  .capabilities__category-detail {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+  }
+
+  .capabilities__category-index {
+    color: var(--color-chemistry);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 18px;
+    text-transform: uppercase;
+  }
+
+  .capabilities__category-title {
+    margin-top: 26px;
+    color: var(--color-ink-primary);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  .capabilities__category-detail {
+    margin-top: 4px;
+    color: #64748b;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 17px;
+  }
+
+  .capabilities__skills {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 16px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .capabilities__skills--mobile {
+    display: none;
+  }
+
+  .capabilities__skill-chip {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    background: #f6f8fb;
+    color: #334155;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 16px;
+    text-align: center;
+  }
+
+  .capabilities__skill-chip--signal {
+    border-color: transparent;
+    background: var(--color-chemistry-tint);
+    color: var(--color-chemistry);
+  }
+
+  .capabilities__developing-header {
+    position: relative;
+    display: grid;
+    height: 97px;
+    grid-template-columns: 8px minmax(0, 1fr) 114px;
+    align-items: start;
+    gap: 10px;
+    padding: 21px 27px 0;
+    border-bottom: 1px solid var(--color-hairline);
+    background: linear-gradient(to bottom, #f3f6ff 0 70px, #fff 70px);
+  }
+
+  .capabilities__developing-marker {
+    margin-top: 9px;
+    border: 1.5px solid var(--color-ai);
+  }
+
+  .capabilities__developing-header h3 {
+    max-width: 220px;
+    margin: 0;
+    color: var(--color-ink-primary);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  .capabilities__transparency-note {
+    margin: 17px 27px 0;
+    color: var(--color-ink-secondary);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 21px;
+  }
+
+  .capabilities__developing-skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 22px;
+    margin: 48px 28px 0;
+  }
+
+  .capabilities__developing-skills ul {
+    display: grid;
+    align-content: start;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .capabilities__developing-skills li {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 9px;
+    color: var(--color-ink-primary);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 21px;
+  }
+
+  .capabilities__developing-dot {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 auto;
+    border: 1px solid var(--color-ai);
+    border-radius: 50%;
+  }
+
+  .capabilities__planned {
+    margin: 41px 27px 0;
+    padding-top: 19px;
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  .capabilities__planned-label,
+  .capabilities__planned-intro {
+    margin: 0;
+  }
+
+  .capabilities__planned-label {
+    color: var(--color-ai);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 16px;
+  }
+
+  .capabilities__planned-intro {
+    max-width: 280px;
+    margin-top: 27px;
+    color: var(--color-ink-secondary);
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 21px;
+  }
+
+  .capabilities__platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 34px 0;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .capabilities__platforms li {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    padding: 0 13px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #f6f8fb;
+    color: #52606d;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+
+  .capabilities__platforms li + li {
+    margin-left: -1px;
+  }
+
+  .capabilities__platforms-mobile {
+    display: none;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .capabilities__verified-row::before {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      background: #f8fafc;
+      content: '';
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+    }
+
+    .capabilities__verified-row:hover::before {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .capabilities {
+      padding-bottom: 12px;
+    }
+
+    .capabilities__lattice {
+      bottom: auto;
+      height: min(700px, 82vh);
+      -webkit-mask-image: radial-gradient(
+        ellipse 86% 85% at 50% 50%,
+        #000 58%,
+        transparent 100%
+      );
+      mask-image: radial-gradient(
+        ellipse 86% 85% at 50% 50%,
+        #000 58%,
+        transparent 100%
+      );
+    }
+
+    .capabilities__lattice img {
+      width: auto;
+      top: -11%;
+      height: 140%;
+    }
+
+    .capabilities__divider {
+      width: calc(100vw - 32px);
+      margin-right: 0;
+      margin-left: 16px;
+    }
+
+    .capabilities__inner {
+      width: calc(100vw - 32px);
+      margin: 29px 0 0 16px;
+    }
+
+    .capabilities__header {
+      display: block;
+      margin-bottom: 27px;
+    }
+
+    .capabilities__eyebrow--desktop,
+    .capabilities__title-desktop,
+    .capabilities__foundation-title--desktop,
+    .capabilities__category-index--desktop,
+    .capabilities__skills--desktop,
+    .capabilities__platforms {
+      display: none;
+    }
+
+    .capabilities__eyebrow--mobile,
+    .capabilities__category-index--mobile {
+      display: block;
+    }
+
+    .capabilities__title-mobile,
+    .capabilities__foundation-title--mobile {
+      display: initial;
+    }
+
+    .capabilities__skills--mobile {
+      display: flex;
+    }
+
+    .capabilities__platforms-mobile {
+      display: block;
+    }
+
+    .capabilities__title {
+      margin-top: 8px;
+      font-size: 30px;
+      letter-spacing: -0.035em;
+      line-height: 35px;
+      white-space: nowrap;
+    }
+
+    .capabilities__title em {
+      font-size: 1.08em;
+    }
+
+    .capabilities__legend {
+      justify-content: flex-start;
+      gap: 12px;
+      margin: 9px 0 0;
+    }
+
+    .capabilities__legend-item {
+      min-height: 16px;
+      gap: 7px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .capabilities__legend-item + .capabilities__legend-item {
+      margin-left: 0;
+    }
+
+    .capabilities__marker {
+      width: 7px;
+      height: 7px;
+    }
+
+    .capabilities__panels {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .capabilities__panel {
+      border-radius: 17px;
+    }
+
+    .capabilities__panel--verified,
+    .capabilities__panel--developing {
+      height: auto;
+    }
+
+    .capabilities__panel--developing {
+      min-height: 384px;
+    }
+
+    .capabilities__foundation-header {
+      min-height: 60px;
+      align-items: flex-start;
+      gap: 7px;
+      padding: 13px 12px 19px;
+    }
+
+    .capabilities__foundation-marker,
+    .capabilities__developing-marker {
+      width: 7px;
+      height: 7px;
+      margin-top: 7px;
+    }
+
+    .capabilities__foundation-header h3 {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .capabilities__status--verified {
+      min-width: 85px;
+      min-height: 26px;
+      padding: 0 10px;
+      font-size: 9px;
+    }
+
+    .capabilities__verified-row {
+      display: block;
+      height: auto;
+      padding: 8px 16px 5px;
+    }
+
+    .capabilities__category-index {
+      font-size: 10px;
+      line-height: 16px;
+    }
+
+    .capabilities__category-title,
+    .capabilities__category-detail {
+      display: none;
+    }
+
+    .capabilities__skills--mobile {
+      gap: 8px 0;
+      margin-top: 8px;
+    }
+
+    .capabilities__skill-chip {
+      min-height: 31px;
+      padding: 0 11px;
+      border-radius: 7px;
+      font-size: 11px;
+      line-height: 16px;
+      white-space: nowrap;
+    }
+
+    .capabilities__developing-header {
+      height: 88px;
+      grid-template-columns: 7px minmax(0, 1fr) 106px;
+      gap: 8px;
+      padding: 12px 12px 0;
+      background: linear-gradient(to bottom, #f3f6ff 0 50px, #fff 50px);
+    }
+
+    .capabilities__developing-header h3 {
+      max-width: 220px;
+      font-size: 18px;
+      line-height: 24px;
+    }
+
+    .capabilities__status--developing {
+      min-width: 106px;
+      min-height: 42px;
+      align-self: start;
+      padding: 5px 8px;
+      font-size: 10px;
+      line-height: 14px;
+      white-space: normal;
+    }
+
+    .capabilities__transparency-note {
+      margin: 12px 16px 0;
+      font-size: 11px;
+      line-height: 16px;
+    }
+
+    .capabilities__developing-skills {
+      column-gap: 12px;
+      margin: 14px 16px 0;
+    }
+
+    .capabilities__developing-skills ul {
+      gap: 10px;
+    }
+
+    .capabilities__developing-skills li {
+      gap: 8px;
+      font-size: 11px;
+      line-height: 21px;
+    }
+
+    .capabilities__planned {
+      margin: 16px 16px 0;
+      padding-top: 12px;
+    }
+
+    .capabilities__planned-label {
+      font-size: 9px;
+      letter-spacing: 0.07em;
+      line-height: 16px;
+      white-space: nowrap;
+    }
+
+    .capabilities__planned-intro {
+      display: none;
+    }
+
+    .capabilities__platforms-mobile {
+      margin-top: 10px;
+    }
+
+    .capabilities__platforms-mobile p {
+      margin: 0;
+      color: #64748b;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      line-height: 18px;
+    }
+
+    .capabilities__platforms-mobile p + p {
+      margin-top: 5px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .capabilities__title {
+      white-space: normal;
+      text-wrap: balance;
+    }
+  }
+
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .capabilities__divider,
+    .capabilities__panel,
+    .capabilities__verified-row {
+      will-change: transform, opacity;
+    }
+  }
+</style>

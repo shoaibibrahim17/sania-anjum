@@ -1,0 +1,822 @@
+---
+import { Image } from 'astro:assets';
+import { profile } from '../data/profile';
+import analyticalPrism from '../assets/3d/Dual-Refraction Analytical Prism.png';
+
+const about = profile.aboutRoles;
+---
+
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="about__divider" aria-hidden="true"></div>
+  <div class="about__inner">
+    <header class="about__header">
+      <div>
+        <p class="about__eyebrow">{about.sectionLabel}</p>
+        <h2 class="about__title" id="about-title">
+          {about.titleLead}{' '}
+          <em>{about.titleAccent}</em>
+        </h2>
+      </div>
+      <p class="about__availability-subtitle">{about.availabilitySubtitle}</p>
+    </header>
+
+    <div class="about__layout">
+      <div class="about__editorial">
+        <div class="about__story">
+          <div class="about__narrative" data-about-narrative>
+            {
+              about.narrative.map((paragraph) => (
+                <p class="about__narrative-desktop">{paragraph}</p>
+              ))
+            }
+            <p class="about__narrative-mobile">{about.mobileNarrative}</p>
+          </div>
+          <div
+            class="about__prism"
+            data-motion-scroll="analytical-prism"
+            data-motion-opacity="0.95"
+            aria-hidden="true"
+          >
+            <div class="about__prism-idle" data-motion-idle="analytical-prism">
+              <div
+                class="about__prism-pointer"
+                data-motion-pointer="analytical-prism"
+                data-motion-enter="analytical-prism"
+              >
+                <Image
+                  src={analyticalPrism}
+                  alt=""
+                  width={480}
+                  height={320}
+                  widths={[240, 360, 480]}
+                  sizes="(max-width: 767px) 112px, 250px"
+                  format="webp"
+                  quality={82}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about__principles" aria-label="Core work principles">
+          {
+            about.principles.map((principle) => (
+              <article class="about__principle" data-about-principle>
+                <p class="about__principle-index">
+                  <span class="about__principle-index--desktop">
+                    {principle.index} / {principle.label}
+                  </span>
+                  <span class="about__principle-index--mobile">
+                    {principle.index} · {principle.mobileLabel}
+                  </span>
+                </p>
+                <h3>{principle.title}</h3>
+                <h3 class="about__principle-title--mobile">{principle.mobileTitle}</h3>
+                <p class="about__principle-detail">{principle.detail}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <p class="about__availability-note">
+          <span aria-hidden="true"></span>
+          {about.availabilityNote}
+        </p>
+      </div>
+
+      <article
+        class="about__roles-card"
+        data-about-card
+        aria-labelledby="about-roles-title"
+      >
+        <header class="about__roles-header">
+          <h3 id="about-roles-title">{about.rolesTitle}</h3>
+          <span class="about__roles-open">{about.rolesStatus}</span>
+        </header>
+
+        <div class="about__tracks">
+          {
+            about.tracks.map((track) => (
+              <section
+                class:list={['about__track', `about__track--${track.signal}`]}
+                data-about-track
+                aria-labelledby={`about-track-${track.index}`}
+              >
+                <div class="about__track-heading">
+                  <span class="about__track-index">{track.index}</span>
+                  <h4 id={`about-track-${track.index}`}>
+                    <span class="about__track-label--desktop">{track.label}</span>
+                    <span class="about__track-label--mobile">{track.mobileLabel}</span>
+                  </h4>
+                  <span class="about__track-status">
+                    <span class="about__track-marker" aria-hidden="true"></span>
+                    {track.statusLabel}
+                  </span>
+                </div>
+
+                <ul class="about__role-list about__role-list--desktop">
+                  {
+                    track.roles.map((role) => (
+                      <li class:list={['about__role-chip', `about__role-chip--${role.tone}`]}>
+                        {role.label}
+                      </li>
+                    ))
+                  }
+                </ul>
+
+                <ul class="about__role-list about__role-list--mobile">
+                  {
+                    (track.mobileRoles ?? track.roles).map((role) => (
+                      <li
+                        class:list={['about__role-chip', `about__role-chip--${role.tone}`]}
+                        aria-label={role.ariaLabel}
+                      >
+                        {role.label}
+                      </li>
+                    ))
+                  }
+                </ul>
+
+                {track.note && <p class="about__track-note">{track.note}</p>}
+              </section>
+            ))
+          }
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding: 0 0 49px;
+    background: var(--color-canvas);
+    scroll-margin-top: 100px;
+  }
+
+  .about__divider {
+    width: min(1224px, calc(100% - 32px));
+    height: 1px;
+    margin: 0 auto;
+    background: var(--color-hairline);
+    transform-origin: left center;
+  }
+
+  .about__inner {
+    width: min(1224px, calc(100% - 32px));
+    margin: 68px auto 0;
+  }
+
+  .about__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    align-items: end;
+    gap: 48px;
+    margin-bottom: 64px;
+  }
+
+  .about__eyebrow {
+    margin: 0;
+    color: var(--color-chemistry);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 18px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .about__title {
+    margin: 28px 0 0;
+    color: var(--color-ink-primary);
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 42px;
+  }
+
+  .about__title em {
+    color: var(--color-chemistry);
+    font-family: var(--font-editorial);
+    font-size: 1.12em;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .about__availability-subtitle {
+    max-width: 420px;
+    margin: 0 0 8px;
+    color: var(--color-ink-secondary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 25px;
+  }
+
+  .about__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 544fr) minmax(0, 632fr);
+    align-items: start;
+    gap: 48px;
+  }
+
+  .about__editorial {
+    min-width: 0;
+    padding-top: 30px;
+  }
+
+  .about__story {
+    display: block;
+  }
+
+  .about__narrative {
+    max-width: 535px;
+  }
+
+  .about__narrative p {
+    margin: 0;
+    color: var(--color-ink-secondary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 26px;
+  }
+
+  .about__narrative p + p {
+    margin-top: 18px;
+  }
+
+  .about__principles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 42px;
+    padding: 26px 0;
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  .about__principle {
+    position: relative;
+    min-width: 0;
+    padding: 0 18px;
+  }
+
+  .about__principle + .about__principle::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 80px;
+    border-left: 1px solid var(--color-hairline);
+    content: '';
+  }
+
+  .about__principle:first-child {
+    padding-left: 0;
+  }
+
+  .about__principle-index {
+    margin: 11px 0 0;
+    color: var(--color-chemistry);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    line-height: 15px;
+    white-space: nowrap;
+  }
+
+  .about__principle-index--mobile {
+    display: none;
+  }
+
+  .about__principle-title--mobile,
+  .about__narrative-mobile,
+  .about__track-label--mobile {
+    display: none;
+  }
+
+  .about__principle h3 {
+    max-width: 140px;
+    margin: 41px 0 0;
+    color: var(--color-ink-primary);
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  .about__principle-detail {
+    margin: 16px 0 0;
+    color: var(--color-ink-secondary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .about__availability-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 45px 0 0;
+    color: var(--color-chemistry);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+
+  .about__availability-note span {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--color-chemistry);
+  }
+
+  .about__roles-card {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-hairline);
+    border-radius: 16px;
+    background: var(--color-surface);
+    box-shadow: 0 8px 24px rgb(15 20 27 / 3%);
+  }
+
+  .about__prism {
+    display: block;
+    width: 250px;
+    aspect-ratio: 3 / 2;
+    margin: 18px 0 0 auto;
+    opacity: 0.95;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 48%, transparent 92%);
+    mask-image: radial-gradient(ellipse at center, #000 48%, transparent 92%);
+  }
+
+  .about__prism-idle,
+  .about__prism-pointer {
+    width: 100%;
+    height: 100%;
+  }
+
+  .about__prism-pointer {
+    transform-style: preserve-3d;
+  }
+
+  .about__prism img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  @media (min-width: 768px) {
+    .about__story {
+      perspective: 900px;
+    }
+  }
+
+  .about__roles-header,
+  .about__tracks {
+    position: relative;
+    z-index: 1;
+  }
+
+  .about__roles-header {
+    display: flex;
+    min-height: 71px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 11px 0 35px;
+    border-bottom: 1px solid var(--color-hairline);
+    background: #f8fafc;
+  }
+
+  .about__roles-header h3 {
+    max-width: 200px;
+    margin: 0;
+    color: var(--color-ink-primary);
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  .about__roles-open {
+    display: inline-flex;
+    min-height: 32px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: var(--color-chemistry-tint);
+    color: var(--color-chemistry);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 14px;
+  }
+
+  .about__tracks {
+    padding: 38px 28px 45px;
+  }
+
+  .about__track {
+    padding: 27px 0 36px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .about__track:nth-child(1),
+  .about__track:nth-child(2) {
+    min-height: 256px;
+  }
+
+  .about__track + .about__track {
+    border-top: 0;
+    box-shadow: inset 0 1px #e2e8f0;
+  }
+
+  .about__track-heading {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .about__track-index {
+    flex: 0 0 auto;
+    color: var(--color-ink-secondary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 16px;
+  }
+
+  .about__track h4 {
+    min-width: 0;
+    margin: 0;
+    color: var(--color-ink-primary);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  .about__track--ai .about__track-index,
+  .about__track--ai h4 {
+    color: var(--color-ai);
+  }
+
+  .about__track--chemistry .about__track-index,
+  .about__track--chemistry h4 {
+    color: var(--color-chemistry);
+  }
+
+  .about__track--neutral .about__track-index,
+  .about__track--neutral h4 {
+    color: #64748b;
+  }
+
+  .about__track-status {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 7px;
+    margin-left: auto;
+    color: var(--color-ink-secondary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+
+  .about__track-marker {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 auto;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+  }
+
+  .about__track--ai .about__track-marker {
+    color: var(--color-ai);
+  }
+
+  .about__track--chemistry .about__track-marker {
+    border: 0;
+    background: var(--color-chemistry);
+  }
+
+  .about__track--neutral .about__track-marker {
+    border: 0;
+    background: #64748b;
+  }
+
+  .about__role-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 8px;
+    margin: 35px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about__role-list--mobile {
+    display: none;
+  }
+
+  .about__role-chip {
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f6f8fb;
+    color: var(--color-ink-primary);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
+  .about__role-chip--ai {
+    border-color: transparent;
+    background: var(--color-ai-tint);
+    color: var(--color-ai);
+  }
+
+  .about__role-chip--chemistry {
+    border-color: transparent;
+    background: var(--color-chemistry-tint);
+    color: var(--color-chemistry);
+  }
+
+  .about__track-note {
+    margin: 12px 0 0;
+    color: var(--color-ink-secondary);
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .about__track:last-child {
+    padding-bottom: 20px;
+  }
+
+  @media (max-width: 767px) {
+    .about {
+      padding-bottom: 32px;
+    }
+
+    .about__inner {
+      margin-top: 38px;
+    }
+
+    .about__header {
+      display: block;
+      margin-bottom: 51px;
+      padding: 0 8px;
+    }
+
+    .about__eyebrow {
+      font-size: 10px;
+      line-height: 15px;
+    }
+
+    .about__title {
+      max-width: 330px;
+      margin-top: 25px;
+      font-size: 30px;
+      line-height: 36px;
+    }
+
+    .about__availability-subtitle {
+      display: none;
+    }
+
+    .about__layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 27px;
+    }
+
+    .about__editorial {
+      padding-top: 0;
+      padding-right: 8px;
+      padding-left: 8px;
+    }
+
+    .about__story {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 112px;
+      align-items: start;
+      gap: 8px;
+    }
+
+    .about__narrative {
+      max-width: none;
+    }
+
+    .about__narrative p {
+      font-size: 14px;
+      line-height: 21px;
+    }
+
+    .about__narrative-desktop {
+      display: none;
+    }
+
+    .about__narrative-mobile {
+      display: block;
+    }
+
+    .about__narrative p + p {
+      margin-top: 12px;
+    }
+
+    .about__principles {
+      width: calc(100% + 16px);
+      margin: 55px -8px 0;
+      padding: 31px 0 32px;
+      border-bottom: 1px solid var(--color-hairline);
+    }
+
+    .about__prism {
+      width: 112px;
+      margin: 0;
+    }
+
+    .about__principle {
+      padding: 0 12px;
+    }
+
+    .about__principle + .about__principle::before {
+      top: -17px;
+      height: 59px;
+    }
+
+    .about__principle:first-child {
+      padding-left: 8px;
+    }
+
+    .about__principle-index {
+      font-size: 9px;
+      letter-spacing: 0.04em;
+      line-height: 14px;
+    }
+
+    .about__principle-index--desktop {
+      display: none;
+    }
+
+    .about__principle-index--mobile {
+      display: inline;
+    }
+
+    .about__principle h3 {
+      max-width: none;
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    .about__principle-index {
+      margin-top: 0;
+    }
+
+    .about__principle > h3:not(.about__principle-title--mobile) {
+      display: none;
+    }
+
+    .about__principle-title--mobile {
+      display: block;
+    }
+
+    .about__principle-detail {
+      display: none;
+    }
+
+    .about__availability-note {
+      display: none;
+    }
+
+    .about__roles-header {
+      min-height: 59px;
+      gap: 8px;
+      padding: 0 14px 0 22px;
+    }
+
+    .about__roles-header h3 {
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .about__roles-open {
+      min-height: 28px;
+      padding: 0 8px;
+      font-size: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .about__tracks {
+      padding: 31px 14px 0;
+    }
+
+    .about__track {
+      padding: 18px 0 19px;
+    }
+
+    .about__track:nth-child(1) {
+      min-height: 193px;
+      padding-bottom: 23px;
+    }
+
+    .about__track:nth-child(2) {
+      min-height: 225px;
+      padding-bottom: 56px;
+    }
+
+    .about__track:nth-child(3) {
+      min-height: 147px;
+      padding-bottom: 14px;
+    }
+
+    .about__track-heading {
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .about__track-index {
+      display: none;
+    }
+
+    .about__track-label--desktop {
+      display: none;
+    }
+
+    .about__track-label--mobile {
+      display: inline;
+    }
+
+    .about__track h4 {
+      flex: 1 1 160px;
+      font-size: 11px;
+      line-height: 16px;
+    }
+
+    .about__track-status {
+      gap: 5px;
+      margin-left: auto;
+      font-size: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .about__track-marker {
+      width: 7px;
+      height: 7px;
+    }
+
+    .about__role-list {
+      gap: 7px;
+      margin-top: 19px;
+    }
+
+    .about__role-list--desktop {
+      display: none;
+    }
+
+    .about__role-list--mobile {
+      display: flex;
+    }
+
+    .about__role-chip {
+      min-height: 34px;
+      padding: 0 8px;
+      border-radius: 7px;
+      font-size: 10px;
+      line-height: 15px;
+    }
+
+    .about__track-note {
+      margin-top: 12px;
+      font-size: 11px;
+      line-height: 16px;
+    }
+
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+type Props = {
+  title?: string;
+  description?: string;
+};
+
+const {
+  title = `${profile.name} — Chemistry, Research & AI Data Quality`,
+  description = profile.seoDescription,
+} = Astro.props;
+const canonicalUrl = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).href
+  : Astro.url.pathname;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  email: profile.email,
+  url: canonicalUrl,
+  sameAs: [profile.linkedIn],
+  description,
+  knowsAbout: ['Chemistry', 'Scientific research', 'AI evaluation', 'Data quality'],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="64x64" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Instrument+Serif:ital@1&family=Inter+Tight:wght@500;600&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Instrument+Serif:ital@1&family=Inter+Tight:wght@500;600&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={profile.heroImage} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={profile.heroImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+  </head>
+  <body
+    class="bg-[#F6F7F9] text-[#0F141B] antialiased selection:bg-[#E6F4F1] selection:text-[#0F766E]"
+  >
+    <slot />
+    <script>
+      const startMotion = () => {
+        import('../scripts/animations');
+      };
+
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(startMotion, { timeout: 900 });
+      } else {
+        window.setTimeout(startMotion, 120);
+      }
+    </script>
+  </body>
+</html>

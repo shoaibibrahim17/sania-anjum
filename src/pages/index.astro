@@ -1,16 +1,22 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AboutRoles from '../components/AboutRoles.astro';
+import Capabilities from '../components/Capabilities.astro';
+import ContactFooter from '../components/ContactFooter.astro';
+import Education from '../components/Education.astro';
+import Hero from '../components/Hero.astro';
+import Navbar from '../components/Navbar.astro';
+import Research from '../components/Research.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <Navbar />
+  <main id="main-content">
+    <Hero />
+    <Research />
+    <Capabilities />
+    <Education />
+    <AboutRoles />
+  </main>
+  <ContactFooter />
+</BaseLayout>
